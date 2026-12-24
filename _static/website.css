@@ -1,0 +1,350 @@
+/* The look of the site: Apple.com-like styling on top of Furo. */
+
+/* ---------- The five font sizes of the whole site: change them here ---------- */
+body {
+  --title: 46px;    /* the name on the first page, each page's title */
+  --heading: 29px;  /* the headings inside a page */
+  --subtitle: 21px; /* the summary, the line under a title, smaller headings, the titles of big cards */
+  --text: 18px;     /* body text, the titles of small cards, the Research cards' subtitles */
+  --small: 15.5px;  /* dates, labels, chips, menus, code */
+  /* The two sizes the Base's shared.css leaves to each site (its code blocks' labels, its sidebar's links) */
+  --code-label-size: var(--small);
+  --sidebar-link-size: 14px;
+}
+/* The two sidebars keep their own, smaller sizes: the menu on the left, "On this page" on the right */
+.sidebar-drawer { --text: 17px; --small: 14px; }
+body { --toc-font-size: 14px; --toc-title-font-size: 14px; }
+@media (max-width: 52em) { body { --title: 36px; } } /* the title on tablets and phones */
+
+/* Light mode only (templates/base.html): no theme toggle, and no dark rules here (the Base's shared.css has
+   some for the Notes Sites, never used on this site). */
+.theme-toggle-container { display: none !important; }
+
+/* Card kinds: Projects orange, Publications blue, Events green. The Research cards: purple and teal. */
+body { --proj: #c45500; --pub: #0066cc; --event: #248a3d; --purple: #8944ab; --teal: #0a7c8c; --accent: var(--color-brand-content); }
+/* Each Card's pastel, in the Timeline and in Latest, is a share of its kind's color: raise it for a stronger one.
+   Orange and blue are strong colors, so theirs are paler, for the text on them to read easily. */
+:is(.tl-card, .latest-card).project { background: color-mix(in srgb, var(--proj) 5%, var(--color-background-primary)); }
+:is(.tl-card, .latest-card).publication { background: color-mix(in srgb, var(--pub) 5%, var(--color-background-primary)); }
+:is(.tl-card, .latest-card).event { background: color-mix(in srgb, var(--event) 9%, var(--color-background-primary)); }
+
+/* ---------- Type ---------- */
+article { font-size: var(--text); line-height: 1.47; letter-spacing: -0.01em; }
+article h1 { font-size: var(--title); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-top: .6em; }
+article h2, .home-h2 { font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.02em; margin: 2em -.5rem .8em; } /* Furo pads headings by .5rem for the ¶ link: these margins undo it on both sides */
+article h3 { font-family: var(--font-stack--headings); font-size: var(--subtitle); font-weight: 600; letter-spacing: -0.01em; margin: 1.4em -.5rem .4em; }
+article :is(h4, h5, h6) { font-size: var(--text); }
+/* What Furo sizes itself: code, boxes, the footer and "On this page" */
+article code.literal, article .highlight pre, article .admonition, article .admonition-title { font-size: var(--small); }
+.related-pages .page-info .context, .related-pages .page-info .title, .bottom-of-page, .bottom-of-page .left-details { font-size: var(--small); }
+/* Body text is justified everywhere, with hyphenation so lines don't open wide gaps */
+article p, article li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.page-lede { font-size: var(--subtitle); color: var(--color-foreground-secondary); margin-bottom: 1.5em; }
+/* The line under a Card's title: its kind, then its label or date, set apart by a space, all in the kind's
+   color. Small, in plain case and medium weight, so it reads clearly below the title. */
+.kind-line { display: flex; flex-wrap: wrap; gap: 0 .9em; margin: 0; font-size: var(--small); font-weight: 500; text-align: left; }
+.kind-line.project { color: var(--proj); } .kind-line.publication { color: var(--pub); } .kind-line.event { color: var(--event); }
+.chev { color: var(--accent); font-size: var(--small); white-space: nowrap; }
+.tl a, .latest a, .tool-grid a, .tiles a, .site-brand, .site-contacts a { text-decoration: none; }
+
+/* ---------- Sidebar: narrow, bold name, contacts at the bottom ---------- */
+@media (min-width: 63.01em) {
+  .sidebar-drawer { width: 232px; min-width: 232px; justify-content: flex-start; }
+  .sidebar-container { width: 100%; }
+  /* Every page's text starts at the same place, right after the sidebar,
+     whatever its width (the Homepage is wider) and whether or not it has
+     an "On this page" column. Centring it made the left gap differ. */
+  .content { margin-left: 0; margin-right: auto; }
+}
+.site-brand { display: block; padding: 1.7rem 1.25rem 1.5rem; }
+.site-name { display: block; font-size: var(--text); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-foreground-primary); }
+.site-subtitle { display: block; margin-top: .2rem; font-size: var(--small); line-height: 1.35; color: var(--color-foreground-secondary); }
+.sidebar-tree { margin-top: 0; }
+/* The links themselves (their shape, the slide under the pointer, the selected page) are the Base's shared.css */
+/* A Section with sub-pages keeps Furo's expand arrow, as in the Notes Sites: its sub-pages
+   (Notes, References) can be opened from any page, not only from inside the Section.
+   The arrow is narrow and sits inside the link's rounded box, so a long title ("Theoretical and
+   Computational Chemistry") keeps the width it has without one and wraps on two lines, not three */
+.sidebar-tree li.has-children > .reference { padding-right: 1.5rem; }
+.sidebar-tree li.has-children > .reference:hover { padding-right: 1.25rem; }
+.sidebar-tree .toctree-checkbox ~ label { width: 1.5rem; right: .6rem; background: none; }
+/* Sub-pages sit indented under their Section, slightly smaller */
+.sidebar-tree ul ul { margin-left: .8rem; }
+.sidebar-tree .toctree-l2 > .reference, .sidebar-tree .toctree-l3 > .reference { font-size: var(--small); padding-top: .32rem; padding-bottom: .32rem; }
+.site-contacts { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .8rem; padding: 1rem 1.25rem 1.5rem; border-top: 1px solid var(--color-sidebar-background-border); font-size: var(--small); }
+.site-contacts a, .site-contacts .email { display: inline-flex; align-items: center; gap: .35rem; color: var(--color-foreground-secondary); }
+.site-contacts .email { grid-column: 1 / -1; }
+.site-contacts svg { width: 15px; height: 15px; flex: none; }
+.site-contacts a:hover { color: var(--accent); }
+.site-copyright { margin: 0; padding: 0 1.25rem 1.5rem; font-size: var(--small); line-height: 1.4; color: var(--color-foreground-muted); }
+
+/* ---------- Timeline ---------- */
+.tl { position: relative; }
+.tl::before { content: ""; position: absolute; left: 109px; top: 0; bottom: 0; width: 2px; background: var(--color-background-border); }
+.tl-year, .tl-row { display: grid; grid-template-columns: 96px 28px 1fr; }
+.tl-year { align-items: center; margin: 1.6em 0 1em; }
+.tl-year:first-child { margin-top: 0; }
+.tl-year span { grid-column: 1; text-align: right; padding-right: 14px; font-family: var(--font-stack--headings); font-size: var(--subtitle); font-weight: 700; letter-spacing: -0.02em; }
+.tl-year::after { content: ""; grid-column: 2 / 4; height: 1px; background: var(--color-foreground-muted); opacity: .45; }
+.tl-row { margin-bottom: 1.1em; align-items: start; }
+.tl-date { font-size: var(--small); text-align: right; padding: 1.35em 14px 0 0; color: var(--color-foreground-secondary); } /* a range wraps after its dash */
+.tl-dot { justify-self: center; position: relative; z-index: 1; margin-top: 1.25em; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 4px var(--color-background-primary); }
+.tl-dot.project { background: var(--proj); } .tl-dot.publication { background: var(--pub); }
+.tl-dot.event { background: var(--event); }
+.tl-card { position: relative; margin-left: 10px; display: grid; grid-template-columns: 168px 1fr; gap: 1.2em; padding: 1em 1.2em 1em 1em; border-radius: 18px; background: var(--color-background-secondary); transition: transform .2s ease, box-shadow .2s ease; }
+.tl-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.tl-img { width: 168px; aspect-ratio: 4 / 3; height: auto; object-fit: contain; border-radius: 12px; background: #fff; } /* figures keep their axes: never cropped */
+.tl-card .kind-line { margin-bottom: .35em; }
+.tl-title { display: block; margin: .3em 0 .2em; font-family: var(--font-stack--headings); font-size: var(--text); font-weight: 600; line-height: 1.28; letter-spacing: -0.015em; color: var(--color-foreground-primary) !important; }
+.stretched::after { content: ""; position: absolute; inset: 0; border-radius: 18px; } /* the whole Card opens the Details page */
+.tl-authors { margin: 0 0 .15em; font-size: var(--small); text-align: left; }
+.tl-sub { margin: 0; font-size: var(--small); color: var(--color-foreground-secondary); }
+.tl-sum { margin: .5em 0 0; font-size: var(--small); }
+.tl-foot { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-top: .75em; }
+.pills { display: flex; flex-wrap: wrap; gap: .4em; }
+.pill { position: relative; z-index: 1; /* above the stretched link, so pills open their own target */
+  font-size: var(--small); font-weight: 500; line-height: 1; padding: .5em 1em; border-radius: 999px; background: var(--color-background-primary); color: var(--color-foreground-primary) !important; border: 1px solid var(--color-background-border); }
+.pill:hover { border-color: var(--accent); color: var(--accent) !important; }
+@media (max-width: 40em) {
+  .tl::before { left: 13px; }
+  .tl-year, .tl-row { grid-template-columns: 0 28px 1fr; }
+  .tl-date { display: none; }
+  /* With the date hidden, each is told its column: else the Card falls into the dot's, 28px wide */
+  .tl-dot { grid-column: 2; }
+  .tl-card { grid-column: 3; }
+  .tl-year span { grid-column: 3; text-align: left; padding: 0 0 0 10px; }
+  .tl-year::after { display: none; }
+  .tl-card { grid-template-columns: 1fr; }
+  .tl-img { width: 100%; aspect-ratio: 16 / 9; }
+}
+
+/* ---------- Details header: the top of a Details page, built from its Card ---------- */
+.details-header .kind-line { margin-top: -.2em; }
+.details-meta { display: flex; flex-wrap: wrap; gap: 0 1.2em; margin: .3em 0 0; font-size: var(--small); color: var(--color-foreground-secondary); text-align: left; }
+.details-authors { margin: .35em 0 0; font-size: var(--small); text-align: left; }
+.details-header .pills { margin-top: .9em; }
+.details-header .pills a { text-decoration: none; }
+.details-img { display: block; width: 100%; max-width: 26em; aspect-ratio: 4 / 3; height: auto; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid var(--color-background-border); box-sizing: border-box; margin: 1.2em 0 2em; } /* shown whole, as on the Card */
+
+/* The Cite block of a Publication's Details page, with its Copy button in the top right corner */
+.cite-box { position: relative; }
+.copy-button { position: absolute; top: .55em; right: .55em; z-index: 1; cursor: pointer; font: inherit; font-size: var(--small); font-weight: 500; line-height: 1; padding: .5em 1em; border-radius: 999px; background: var(--color-background-primary); color: var(--color-foreground-primary); border: 1px solid var(--color-background-border); }
+.copy-button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Homepage ---------- */
+.content:has(.hero) { width: min(70em, 100%); }
+/* The photos, square-edged, with the same left and right edges as everything below them; they scroll with the page. */
+.hero { clear: both; /* below Furo's floating theme buttons, not beside them */
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin: 0 0 2.2em; background: var(--color-background-secondary); }
+.hero-track { display: flex; height: 100%; transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+.hero-photo { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.hero-arrow { position: absolute; top: 50%; z-index: 1; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; background: rgba(0, 0, 0, .38); opacity: .75; transition: opacity .2s, background .2s; }
+.hero-arrow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero:hover .hero-arrow { opacity: 1; }
+.hero-arrow:hover { background: rgba(0, 0, 0, .6); }
+.hero-arrow.prev { left: 1.2rem; } .hero-arrow.next { right: 1.2rem; }
+.hero-dots { position: absolute; left: 50%; bottom: 1rem; z-index: 1; transform: translateX(-50%); display: flex; gap: 8px; }
+.hero-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255, 255, 255, .55); box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); }
+.hero-dots button.on { background: #fff; }
+/* Sergi's name (the page's heading) and the summary */
+article:has(.hero) h1 { margin: 0 -.5rem; letter-spacing: -0.03em; line-height: 1.05; }
+.home-lede { margin: .45em 0 1.6em; font-size: var(--subtitle); line-height: 1.4; color: var(--color-foreground-secondary); }
+.home-lede p { margin: 0; }
+/* A thin grey line between the short bio and the Topics of interest */
+.home-rule { border: 0; border-top: 1px solid var(--color-background-border); margin: 2.5em 0 0; }
+.lead { font-size: var(--text); line-height: 1.42; letter-spacing: -0.015em; }
+.lead p { margin: 0; }
+.home-center { text-align: center; }
+
+/* The Research cards: rounded boxes tinted with their color, the title in black, the subtitle below it in
+   the full color, text beside the image */
+.research-card { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5em; align-items: center; margin: 0 0 1.5em; padding: 2em; border-radius: 22px; }
+.research-card.purple { background: color-mix(in srgb, var(--purple) 9%, var(--color-background-primary)); }
+.research-card.teal { background: color-mix(in srgb, var(--teal) 9%, var(--color-background-primary)); }
+.research-card.reverse .research-text { order: 2; }
+.research-title { font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin: 0; text-align: left; }
+.research-subtitle { font-family: var(--font-stack--headings); font-size: var(--text); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin: .3em 0 .7em; text-align: left; }
+.research-card.purple .research-subtitle { color: var(--purple); } .research-card.teal .research-subtitle { color: var(--teal); }
+.research-para p { margin: 0; }
+.research-img { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--color-background-border); }
+.research-img img { width: 100%; height: 100%; object-fit: contain; padding: 1em; box-sizing: border-box; }
+
+/* "Latest" and "See all ›" on one line, sharing a baseline. The space above and below is the row's, not
+   the heading's own, so "See all" cannot slip below the heading's line. */
+.latest-head { display: flex; align-items: baseline; justify-content: space-between; margin: calc(2 * var(--heading)) 0 calc(.6 * var(--heading)); }
+.latest-head .home-h2 { margin: 0 -.5rem; }
+.latest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin-bottom: 3em; }
+.latest-card { position: relative; display: flex; flex-direction: column; gap: .45em; padding: .8em .8em 1.1em; border-radius: 18px; background: var(--color-background-secondary); color: var(--color-foreground-primary) !important; transition: transform .2s ease, box-shadow .2s ease; }
+.latest-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.latest-img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 12px; background: #fff; margin-bottom: .3em; }
+.latest-card .kind-line { padding: 0 .3em; }
+.latest-title { padding: 0 .3em; font-family: var(--font-stack--headings); font-weight: 600; font-size: var(--text); line-height: 1.3; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; } /* Latest's heading gives the gap below */
+.tile { display: flex; flex-direction: column; gap: .35em; padding: 1.6em 1.5em; border-radius: 22px; background: var(--color-background-secondary); color: var(--color-foreground-primary) !important; transition: transform .2s ease, box-shadow .2s ease; }
+.tile:hover { transform: scale(1.015); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.tile-title { font-family: var(--font-stack--headings); font-size: var(--subtitle); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.tile-sub { font-size: var(--small); color: var(--color-foreground-secondary); flex: 1; }
+
+@media (max-width: 52em) {
+  .tiles, .latest { grid-template-columns: 1fr; }
+  .research-card { grid-template-columns: 1fr; gap: 1.5em; padding: 1.4em; }
+  .research-card.reverse .research-text { order: 0; } /* the image stacks below the text */
+}
+
+/* ---------- About me ---------- */
+.profile { display: grid; grid-template-columns: 140px 1fr; gap: 1.8em; align-items: center; margin: 1em 0 2em; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+.profile-name { margin: 0; font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.02em; }
+.profile-pronouns { font-size: var(--small); font-weight: 400; letter-spacing: 0; color: var(--color-foreground-secondary); }
+.profile-role { margin: .1em 0 .7em; color: var(--color-foreground-secondary); }
+.profile-interests { display: flex; flex-wrap: wrap; gap: .4em; margin: 0; }
+.profile-interests span { font-size: var(--small); padding: .35em .9em; border-radius: 999px; background: var(--color-background-secondary); }
+/* Education, Experience and Awards: a small timeline each, joined by a thin neutral line with a dot per entry
+   (purple, teal and the Card colors keep their meanings). Each entry is a small card, its paragraph to the right. */
+.about-tl { position: relative; padding-left: 28px; margin: 1em 0 2em; }
+.about-tl::before { content: ""; position: absolute; left: 5px; top: .8em; bottom: .8em; width: 2px; background: var(--color-background-border); }
+.about-entry { position: relative; display: grid; grid-template-columns: 19em 1fr; gap: 1.5em; align-items: start; margin-bottom: 1em; }
+/* Each entry's dot is its institution's color, the color its card is tinted with (grey without one) */
+.about-entry::before { content: ""; position: absolute; left: -28px; top: 1.6em; width: 12px; height: 12px; border-radius: 50%; background: var(--institution, var(--color-foreground-muted)); box-shadow: 0 0 0 4px var(--color-background-primary); }
+/* The card: logo, organization, dates, role, from the top. Its pastel is 9% of the institution's color, which
+   About me gives (<uab.svg #008539>); without one it is grey. A white one (#ffffff) gets a grey edge. */
+.about-card { display: flex; flex-direction: column; gap: .7em; padding: 1em; border-radius: 18px;
+  background: color-mix(in srgb, var(--institution, var(--color-foreground-muted)) 9%, var(--color-background-primary)); }
+.about-entry[style*="#ffffff" i] .about-card { box-shadow: inset 0 0 0 1px #c7c7cc; }
+.about-entry[style*="#ffffff" i]::before { box-shadow: inset 0 0 0 1px #c7c7cc, 0 0 0 4px var(--color-background-primary); }
+.about-logo { width: 100%; height: 56px; object-fit: contain; object-position: left center; } /* never cropped or stretched */
+.about-card-text p { margin: 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.about-org { font-weight: 600; line-height: 1.25; }
+.about-dates { font-size: var(--small); color: var(--color-foreground-secondary); }
+.about-role { margin-top: .3em; font-size: var(--small); line-height: 1.35; }
+.about-text { font-size: var(--text); padding-top: .7em; }
+.about-text p { margin: 0 0 .5em; }
+@media (max-width: 40em) {
+  .profile { grid-template-columns: 1fr; }
+  .about-entry { grid-template-columns: 1fr; gap: .6em; } /* the paragraph stacks below the card */
+  .about-text { padding-top: 0; }
+}
+
+/* Tables: Apple-like hairlines, no box */
+table.docutils { box-shadow: none; border-radius: 0; width: 100%; }
+table.docutils th { background: none; }
+article .table-wrapper.docutils.container { padding-left: 0; padding-right: 0; } /* a table's edges are the text's */
+/* Headers bold and centered, cells left-aligned (not justified): the Base's shared.css */
+table.docutils td, table.docutils th { border-left: none; border-right: none; border-bottom: 1px solid var(--color-background-border); padding: .35rem .5rem .35rem 0; }
+
+/* ---------- Section overview: the Scientific stack, the TODO list, the Notes blocks ---------- */
+/* The stack is a plain Markdown list in the page: one block per field, in two columns, its name on top and
+   its items below it, shown as chips */
+.stack-chips > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4em 2em; margin: 1em 0 2em; padding: 0; list-style: none; }
+.stack-chips > ul > li { display: flex; flex-direction: column; gap: .5em; margin: 0; }
+.stack-chips > ul > li > p { margin: 0; font-size: var(--text); text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.stack-chips strong { font-weight: 600; }
+/* The TODO list is a plain Markdown list too, shown as one row of chips */
+.stack-chips ul ul, .todo-chips > ul { display: flex; flex-wrap: wrap; gap: .4em; margin: 0; padding: 0; list-style: none; }
+.todo-chips > ul { margin: 1em 0 2em; }
+.stack-chips ul ul li, .todo-chips li { margin: 0; }
+.stack-chips ul ul p, .todo-chips p { margin: 0; font-size: var(--small); padding: .35em .9em; border-radius: 999px; background: var(--color-background-secondary); text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+@media (max-width: 40em) { .stack-chips > ul { grid-template-columns: 1fr; } } /* one column on phones */
+/* A chip that is a link keeps the chip's color */
+.stack-chips ul ul a, .todo-chips a { color: inherit; text-decoration: none; }
+.stack-chips ul ul a:hover, .todo-chips a:hover { color: var(--accent); }
+.ref-placeholder { color: var(--color-foreground-muted); font-style: italic; }
+/* One Notes block per Notes Category, with its Tools' small logos */
+.notes-tiles { margin-top: 1.5em; }
+.ntile-logos { display: flex; flex-wrap: wrap; align-items: center; gap: .55em; margin: .5em 0 .2em; flex: 1; }
+.ntile-logo { height: 26px; width: auto; max-width: 64px; object-fit: contain; }
+
+/* ---------- Notes page: a grid of Tool tiles under each Notes Category, name and logo only ---------- */
+.tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1em; margin: 1em 0 1em; }
+.cat-lede { color: var(--color-foreground-secondary); margin: -.4em 0 0; }
+.tool-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8em; aspect-ratio: 1 / 1; padding: 1em; border-radius: 22px; background: var(--color-background-secondary); color: var(--color-foreground-primary) !important; text-decoration: none; text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
+a.tool-tile:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.tool-logo-box { display: flex; align-items: center; justify-content: center; height: 64px; width: 80%; }
+.tool-logo { max-height: 100%; max-width: 100%; object-fit: contain; }
+.tool-tile-name { font-family: var(--font-stack--headings); font-size: var(--text); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+/* Not linked (always on the Public site): grey and not clickable, no label */
+.tool-tile.off { cursor: default; }
+.tool-tile.off .tool-logo { filter: grayscale(1); opacity: .35; }
+.tool-tile.off .tool-tile-name { color: var(--color-foreground-muted); }
+@media (max-width: 52em) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 30em) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Remarks (Local site only): one link per Remark, in placement.yaml's order, in LaTeX's typewriter
+   font, so each reads as a link: in a row, well apart, or, with vertical: true, one per line. The font is Latin Modern Mono (lmmono10-regular.otf, beside this file, from CTAN, GUST Font
+   License), shipped with the site so it shows offline and on the iPad too. */
+@font-face { font-family: "Latin Modern Mono"; src: url("lmmono10-regular.otf") format("opentype"); font-weight: normal; font-style: normal; }
+.remarks { margin: 0 0 1.5em; }
+.remarks-list { display: flex; flex-wrap: wrap; gap: .4em 2.4em; font-family: "Latin Modern Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text); }
+.remarks-list.vertical { flex-direction: column; gap: .35em; }
+a.remark { color: var(--color-brand-content); text-decoration: none; }
+a.remark:hover { text-decoration: underline; }
+.remark.off { color: var(--color-foreground-muted); cursor: default; }
+
+
+/* ---------- Background art: a past project's protein in the right margin ---------- */
+/* It belongs to the top of the page and scrolls away with it. The page's own background stays on <html>,
+   so the art can sit between it and the content (z-index -1). */
+body { background: transparent; }
+/* So <html> must paint it: without this, the browser's own canvas showed through, white on a light system
+   but black on a dark one, behind light text boxes and dark text. Furo's colors are variables of <body>, out
+   of <html>'s reach, so this is the light background itself (--color-background-primary, conf.py); the site
+   is light only for now, and color-scheme keeps the browser's own parts (scrollbars, form fields) light. */
+html { background: #ffffff; color-scheme: light; }
+.main { position: relative; overflow-x: clip; }
+/* It starts at the text column's edge (46em of text, padded 3em each side: 52em from the left of .main) and is
+   one and a half times as wide as the right margin, so its right third runs past the window's edge.
+   A Details page whose Card has a Margin figure shows that figure instead (.details-art), starting at the same
+   place but shown whole: as wide as the margin, less 1em before the window's edge.
+   The protein is faded, as a background; the Margin figures, here and below, keep their full colors. */
+.main::before, .details-art { position: absolute; z-index: -1; pointer-events: none;
+  top: 20em; left: 52em; width: min(calc((100% - 52em) * 1.5), 56em); }
+.main::before { content: ""; aspect-ratio: 1600 / 1152; opacity: .7;
+  background: url("../images/backgrounds/protein.jpg") left center / contain no-repeat; }
+.details-art { font-size: 1rem; /* its em is .main's, not the article's */ width: min(calc(100% - 53em), 56em); height: auto; max-width: none; }
+/* Not on the Homepage: its photos and wider column already fill that space. Not on the Timeline: each Card
+   has its own Margin figure. Not on a Details page with a Margin figure: the figure replaces it. */
+.main:has(.hero)::before { display: none; }
+.main:has(.tl)::before { display: none; }
+.main:has(.details-art)::before { display: none; }
+
+/* A Card's Margin figure on the Timeline: in the right margin on the Card's row, from the text column's edge
+   (the row spans the 46em of text; .content pads it by 3rem), as tall as the Card, its top level with the
+   Card's. Its width follows from its shape; what passes the window's edge is cut off (.main clips it). */
+.tl-row { position: relative; }
+.tl-margin { position: absolute; z-index: -1; pointer-events: none;
+  top: 0; left: calc(100% + 3rem); height: 100%; width: auto; max-width: none; }
+
+/* An About me entry's Margin figure: in the right margin too, centered on the entry and shown whole, as wide as
+   the margin (the window without the 232px menu and the 52rem of text) less 1rem before the window's edge.
+   At most 38rem wide, so on a large screen it stays below the protein. */
+.about-margin { position: absolute; z-index: -1; pointer-events: none;
+  top: 50%; transform: translateY(-50%); left: calc(100% + 3rem);
+  width: min(calc(100vw - 232px - 53rem), 38rem); height: auto; max-width: none; }
+
+/* Without the right-hand sidebar (narrower than 82em: tablets and phones), the text spans the window: no art */
+@media (max-width: 82em) { .main::before, .details-art, .tl-margin, .about-margin { display: none; } }
+
+/* The right-hand sidebar is see-through; only its list of contents is frosted glass, so it stays readable
+   where it crosses the art */
+.toc-drawer { background: transparent; }
+.toc-sticky { height: auto; max-height: 100vh; overflow-y: auto; margin-top: 1rem; border-radius: 14px; background: color-mix(in srgb, var(--color-background-primary) 55%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+
+/* ---------- The end of every page: small molecules with their orbitals ---------- */
+/* Behind the content, across the whole window, under the sidebar too. Its height follows the window's width,
+   within limits (9.4vw is the shape of the image, 3840 x 360); the image is held by its top edge, so what does not
+   fit is cut off below and at the sides. Drawn by molecule_banner.py of the mo-visualization repo. */
+.page { --molecules-height: clamp(7rem, 9.4vw, 13rem); position: relative; }
+.page::after { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 0; right: 0; bottom: 0; height: var(--molecules-height);
+  background: url("../images/backgrounds/molecules.jpg") center top / cover no-repeat; }
+.main { padding-bottom: calc(var(--molecules-height) + 1rem); }
+/* On a short page, room for the protein or figure of the right margin, which ends at most 61em from the top */
+@media (min-width: 82.01em) { .main:not(:has(.hero, .tl)) { box-sizing: content-box; min-height: 61em; } }
+@media print { .page::after { display: none; } .main { padding-bottom: 0; } }
+/* The sidebar is frosted glass, like the list of contents above. Over white, this gray looks the same as the
+   sidebar's own color (--color-sidebar-background, conf.py). Not on small screens, where the sidebar slides over the text. */
+@media (min-width: 63.01em) {
+  .sidebar-drawer { background: rgb(238 238 242 / .6); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+}
+
+/* ---------- Code blocks: the Base's shared.css (frame, fill, language label, copy button) ---------- */
+/* Their code's size is --small (Type, above); their labels' too (--code-label-size, at the top). */
